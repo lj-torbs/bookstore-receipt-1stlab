@@ -28,4 +28,20 @@ price_text = input()
 qty = int(input())
 payment = float(input())
 
-# TODO: write your code below
+price = float(price_text.replace("P", "").replace(",", ""))
+subtotal = round(price * qty, 2)
+handling_fee = round(subtotal * 0.03, 2)
+total = round(subtotal + handling_fee, 2)
+change = round(payment - total, 2)
+change_centavos = round(change * 100)
+pesos = change_centavos // 100
+centavos = change_centavos % 100
+
+boxes = qty // 12
+loose = qty % 12
+
+print(f"Subtotal: {subtotal:.2f}")
+print(f"Handling fee (3%): {handling_fee:.2f}")
+print(f"Total: {total:.2f}")
+print(f"Change: {pesos} pesos and {centavos} centavos")
+print(f"Packing: {boxes} box(es) and {loose} loose")
