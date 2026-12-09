@@ -1,20 +1,20 @@
 # Task 1: Bug hunt (10 points)
 #
-# The bookstore gives a price level based on how many copies of one book a customer buys:
-#     50 copies or more   -> Wholesale
-#     10 to 49 copies     -> Bulk
-#     1 to 9 copies       -> Retail
+# The canteen stamp card gives a tier based on points:
+#     500 points or more  -> Gold
+#     100 to 499 points   -> Silver
+#     0 to 99 points      -> Bronze
 #
-# The program below was written by a tired classmate and it prints the wrong level
-# for some inputs. There is MORE THAN ONE mistake. Run the tests, find them, and fix them.
+# The program below was written by a tired classmate and it prints the wrong tier
+# for some inputs. Run the tests, find the bug, and fix it.
 #
-# Your commit message must say what the bugs were (example: "Fix level bugs: ...").
+# Your commit message must say what the bug was (example: "Fix tier bug: ...").
 
-copies = int(input())
+points = int(input())
 
-if copies > 10:
-    print("Bulk")
-elif copies > 50:
-    print("Wholesale")
+if points >= 100:
+    print("Silver")
+elif points >= 500:
+    print("Gold")
 else:
-    print("Retail")
+    print("Bronze")
