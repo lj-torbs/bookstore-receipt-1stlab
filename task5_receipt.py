@@ -4,31 +4,30 @@
 # the parts you need from your own earlier files.
 #
 # The first seven lines read the input for you. Do not change them.
-# Example, if the input is "  juan ", " CRUZ", "intro to python", P250, 2, student and 500,
+# Example, if the input is "  juan ", " CRUZ", burger, P100, 2, student and 300,
 # the program must print EXACTLY these lines:
 #
 #     Customer: Juan Cruz
-#     Book: Intro To Python x2
-#     Subtotal: 500.00
-#     Discount: 75.00
-#     Handling fee (3%): 12.75
-#     Total: 437.75
-#     Paid: 500.00
-#     Change: 62 pesos and 25 centavos
+#     Item: Burger x2
+#     Subtotal: 200.00
+#     Discount: 20.00
+#     VAT (12%): 21.60
+#     Total: 201.60
+#     Paid: 300.00
+#     Change: 98 pesos and 40 centavos
 #
 # Notes:
-#   Subtotal and discount work as in tasks 3 and 4 (student 15%, teacher or staff 10%,
-#   extra 50 off at 1000 or more).
-#   The handling fee is 3% of the amount AFTER the discount.
-#   Total = (subtotal - discount) + handling fee, all rounded to 2 decimals.
+#   Subtotal and discount work as in tasks 3 and 4.
+#   VAT is 12% of the amount AFTER the discount.
+#   Total = (subtotal - discount) + VAT, all rounded to 2 decimals.
 #   If the payment is not enough, the last two lines are replaced by one line:
-#       Short by 25.50
+#       Insufficient payment
 #
 # RULE: never put text inside input(). The grader types the answers for you.
 
 first_name = input()
 last_name = input()
-book = input()
+item = input()
 price_text = input()
 qty = int(input())
 customer_type = input()
