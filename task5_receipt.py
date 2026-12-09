@@ -35,3 +35,50 @@ customer_type = input()
 payment = float(input())
 
 # TODO: write your code below
+customer = first_name.strip().title() + " " + last_name.strip().title()
+book_output = book.strip().title() + " x" + str(qty)
+
+
+price = float(price_text.replace("P", "").replace(",", ""))
+subtotal = round(price * qty, 2)
+customer_type = customer_type.strip().lower()
+
+if customer_type == "student":
+    percentage_discount = subtotal * 0.15
+elif customer_type == "teacher" or customer_type == "staff":
+    percentage_discount = subtotal * 0.10
+else:
+    percentage_discount = 0
+
+if subtotal >= 1000:
+    extra_discount = 50
+else:
+    extra_discount = 0
+
+discount = round(percentage_discount + extra_discount, 2)
+after_discount = round(subtotal - discount, 2)
+handling_fee = round(after_discount * 0.03, 2)
+
+
+total = round(after_discount + handling_fee, 2)
+
+
+print("Customer:", customer)
+print("Book:", book_output)
+print(f"Subtotal: {subtotal:.2f}")
+print(f"Discount: {discount:.2f}")
+print(f"Handling fee (3%): {handling_fee:.2f}")
+print(f"Total: {total:.2f}")
+
+
+if payment >= total:
+    print(f"Paid: {payment:.2f}")
+
+    change_centavos = round((payment - total) * 100)
+    pesos = change_centavos // 100
+    centavos = change_centavos % 100
+
+    print(f"Change: {pesos} pesos and {centavos} centavos")
+else:
+    short = round(total - payment, 2)
+    print(f"Short by {short:.2f}")

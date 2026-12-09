@@ -31,3 +31,28 @@ subtotal = float(input())
 payment = float(input())
 
 # TODO: write your code below
+customer_type = customer_type.strip().lower()
+
+if customer_type == "student":
+    percentage_discount = subtotal * 0.15
+elif customer_type == "teacher" or customer_type == "staff":
+    percentage_discount = subtotal * 0.10
+else:
+    percentage_discount = 0
+
+if subtotal >= 1000:
+    extra_discount = 50
+else:
+    extra_discount = 0
+
+discount = round(percentage_discount + extra_discount, 2)
+payable = round(subtotal - discount, 2)
+
+print(f"Discount: {discount:.2f}")
+print(f"Payable: {payable:.2f}")
+
+if payment >= payable:
+    print("Payment OK")
+else:
+    short = round(payable - payment, 2)
+    print(f"Short by {short:.2f}")

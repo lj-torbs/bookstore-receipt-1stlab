@@ -32,4 +32,12 @@ book = input()
 qty = input()
 ref_code = input()
 
-# TODO: write your code below
+student = last_name.strip().title() + ", " + first_name.strip().title()
+username = first_name.strip()[0].lower() + last_name.strip().lower()
+book_output = book.strip().title() + " x" + qty
+reference = ref_code[:2] + "*" * (len(ref_code) - 5) + ref_code[-3:]
+
+print("Student:", student)
+print("Username:", username)
+print("Book:", book_output)
+print("Ref:", reference)
