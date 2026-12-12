@@ -1,4 +1,4 @@
-# Task 5: Put it all together (15 points)
+ Task 5: Put it all together (15 points)
 #
 # Combine your work from tasks 2, 3 and 4 into one receipt program. Copy and paste
 # the parts you need from your own earlier files.
@@ -35,3 +35,44 @@ customer_type = input()
 payment = float(input())
 
 # TODO: write your code below
+
+
+clean_first = first_name.strip().title()
+clean_last = last_name.strip().title()
+clean_book = book.strip().title()
+clean_type = customer_type.strip().lower()
+
+price = float(price_text.strip().replace("P", "").replace("p", ""))
+subtotal = round(price * qty, 2)
+
+if clean_type == "student":
+    discount = subtotal * 0.15
+elif clean_type in ("teacher", "staff"):
+    discount = subtotal * 0.10
+else:
+    discount = 0.0
+
+if subtotal >= 1000:
+    discount += 50.0
+
+discount = round(discount, 2)
+after_discount = round(subtotal - discount, 2)
+handling_fee = round(after_discount * 0.03, 2)
+total = round(after_discount + handling_fee, 2)
+
+print(f"Customer: {clean_first} {clean_last}")
+print(f"Book: {clean_book} x{qty}")
+print(f"Subtotal: {subtotal:.2f}")
+print(f"Discount: {discount:.2f}")
+print(f"Handling fee (3%): {handling_fee:.2f}")
+print(f"Total: {total:.2f}")
+
+if payment >= total:
+    change_cents = round((payment - total) * 100)
+    pesos = change_cents // 100
+    centavos = change_cents % 100
+    print(f"Paid: {payment:.2f}")
+    print(f"Change: {pesos} pesos and {centavos} centavos")
+else:
+    short = round(total - payment, 2)
+    print(f"Short by {short:.2f}")
